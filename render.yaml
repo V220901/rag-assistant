@@ -1,0 +1,15 @@
+# Render "Blueprint": tells Render how to run this app from the GitHub repository.
+services:
+  - type: web
+    name: policydesk
+    runtime: docker
+    plan: free
+    healthCheckPath: /
+    autoDeploy: false            # deploy only when you press the button
+    envVars:
+      - key: APP_USERS           # you type this in Render: name:password:role,...
+        sync: false
+      - key: JWT_SECRET          # Render creates a random value
+        generateValue: true
+      - key: ANTHROPIC_API_KEY   # optional; may be left empty
+        sync: false
