@@ -84,9 +84,10 @@ python src/rag/ingest.py
 uvicorn api:app --app-dir src/rag
 ```
 
-Set `APP_USERS` in `.env` before starting. While the server is running, open
-`http://127.0.0.1:8000` on the same computer. That address is local only; to try
-the app without installing it, use the live demo above.
+Set `APP_USERS` in `.env` before starting; the terminal then shows the local
+address to open.
+
+**No installation needed:** [open the live demo](https://policydesk-3hik.onrender.com).
 
 ## Configuration
 
