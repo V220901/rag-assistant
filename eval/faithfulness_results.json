@@ -1,0 +1,52 @@
+{
+  "faithfulness": 0.898,
+  "answers_scored": 9,
+  "refused": [],
+  "results": [
+    {
+      "question": "How many weeks of job-protected family leave can an eligible worker take in a year?",
+      "answer": "An eligible employee may take up to **12 weeks** of job\u2011protected family leave in a 12\u2011month year\u30101\u3011.",
+      "faithfulness": 1.0
+    },
+    {
+      "question": "What is the deadline for handing in a completed medical certification?",
+      "answer": "The employee must provide a completed medical certification to the employer within **15 calendar days** of the request\u30102\u2020L1-L3\u3011\u30105\u2020L2-L4\u3011",
+      "faithfulness": 1.0
+    },
+    {
+      "question": "Until what time in the evening can a 15-year-old work during summer break?",
+      "answer": "A 15\u2011year\u2011old may work until\u202f9\u202fPM during the summer period (June\u202f1\u202fthrough Labor\u202fDay)\u30101\u3011.",
+      "faithfulness": 0.5
+    },
+    {
+      "question": "What is the maximum earnings amount subject to social security tax for 2027?",
+      "answer": "The maximum earnings amount subject to Social Security tax for 2027 is **$192,300**\u30101\u2020L1-L3\u3011\u30102\u2020L1-L2\u3011",
+      "faithfulness": 1.0
+    },
+    {
+      "question": "Up to what amount are qualified plan achievement awards exempt from withholding?",
+      "answer": "Qualified plan achievement awards are exempt from withholding up to **$1,600** per employee.\u202f[3]",
+      "faithfulness": 1.0
+    },
+    {
+      "question": "On a long overseas business trip, how little personal time keeps it counted as fully business?",
+      "answer": "A trip is still treated as \u201centirely business\u201d as long as the non\u2011business portion is under 25\u202f% of the total time you were abroad \u2013 you count both the departure and return days, and if the personal days are less than one\u2011quarter of the overall days, the whole trip qualifies as fully business\u2011related\u30101\u3011.",
+      "faithfulness": 0.75
+    },
+    {
+      "question": "When might I still have to prove my expenses even after accounting to my employer?",
+      "answer": "You may still need to prove your expenses when any of the following situations applies:\n\n* You claim deductions for expenses that exceed the amount you were reimbursed.  \n* Your expenses are reimbursed under a **non\u2011accountable** plan.  \n* Your employer does not use adequate accounting procedures to verify expense accounts.  \n* You are related to your employer as defined in the publication (e.g., per\u2011diem or car\u2011allowance rules).  \n\nThese conditions trigger the need to substantiate the expenses even after you have accounted for them to your employer. \u30103\u3011",
+      "faithfulness": 0.833
+    },
+    {
+      "question": "At which assurance level is resistance to verifier impersonation mandatory?",
+      "answer": "Verifier impersonation resistance is mandatory at Assurance Level\u202f3 (AAL\u202f3)\u30102\u2020source\u3011\u30104\u2020source\u3011",
+      "faithfulness": 1.0
+    },
+    {
+      "question": "Which other departments might an incident team need help from?",
+      "answer": "The incident response team will typically need assistance from several other parts of the organization, such as\u202fmanagement, information\u2011assurance staff, IT support, legal counsel, public\u2011affairs (communications) personnel, and facilities\u2011management teams\u30101\u3011.",
+      "faithfulness": 1.0
+    }
+  ]
+}
