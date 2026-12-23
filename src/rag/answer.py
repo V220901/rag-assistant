@@ -36,6 +36,18 @@ def ask_groq(prompt: str) -> str:
     return text or "I don't know based on the documents."
 
 
+def is_refusal(text: str) -> bool:
+    """True when the model says the documents do not contain the answer."""
+    start = text.strip().lower().replace("\u2019", "'")  # curly apostrophe
+    return start.startswith(("i don't know", "i do not know"))
+
+
+def with_sources(text: str, citations: list) -> dict:
+    # Search always returns the closest passages, relevant or not. If the model
+    # found no answer in them, they are not sources, so do not show them.
+    return {"answer": text, "citations": [] if is_refusal(text) else citations}
+
+
 def answer(question: str, user_role: str) -> dict:
     chunks = search(question, user_role)
     citations = [{"n": i, "file": c["file"], "page": c["page"], "role": c["role"], "snippet": c["text"]}
@@ -46,7 +58,7 @@ def answer(question: str, user_role: str) -> dict:
                           for i, c in enumerate(chunks, 1))
     prompt = f"{context}\n\nQuestion: {question}"
     if os.getenv("GROQ_API_KEY"):
-        return {"answer": ask_groq(prompt), "citations": citations}
+        return with_sources(ask_groq(prompt), citations)
     if not os.getenv("ANTHROPIC_API_KEY"):
         return {"answer": "No LLM key is configured, so here are the most relevant "
                           "passages from the documents.", "citations": citations}
@@ -55,4 +67,4 @@ def answer(question: str, user_role: str) -> dict:
         model=config.LLM_MODEL, max_tokens=600, system=SYSTEM,
         messages=[{"role": "user", "content": prompt}])
     text = "".join(b.text for b in reply.content if b.type == "text")
-    return {"answer": text, "citations": citations}
+    return with_sources(text, citations)
