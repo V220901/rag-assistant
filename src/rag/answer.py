@@ -14,7 +14,7 @@ SYSTEM = ("Answer using ONLY the numbered sources. Cite them like [1] or [2]. "
 
 def answer(question: str, user_role: str) -> dict:
     chunks = search(question, user_role)
-    citations = [{"n": i, "file": c["file"], "page": c["page"], "role": c["role"], "snippet": c["text"][:300]}
+    citations = [{"n": i, "file": c["file"], "page": c["page"], "role": c["role"], "snippet": c["text"]}
                  for i, c in enumerate(chunks, 1)]
     if not chunks:
         return {"answer": "No documents are available for your role.", "citations": []}
