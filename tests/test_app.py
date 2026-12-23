@@ -167,3 +167,16 @@ def test_groq_limit_still_returns_sources(monkeypatch):
     monkeypatch.setenv("GROQ_API_KEY", "fake-test-value")
     result = answer.answer("When are office hours?", "public")
     assert "limit" in result["answer"] and result["citations"]
+
+
+@pytest.mark.parametrize("reply, shows_sources", [
+    ("I don't know based on the documents.", False),
+    ("I don\u2019t know based on the documents.", False),
+    ("Nine to five [1].", True),
+])
+def test_sources_are_hidden_when_there_is_no_answer(monkeypatch, reply, shows_sources):
+    monkeypatch.setattr(answer, "ask_groq", lambda prompt: reply)
+    monkeypatch.setenv("GROQ_API_KEY", "fake-test-value")
+    result = answer.answer("When are office hours?", "public")
+    assert result["answer"] == reply
+    assert bool(result["citations"]) == shows_sources
