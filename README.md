@@ -1,4 +1,4 @@
-﻿# PolicyDesk: a RAG assistant with a golden dataset
+# PolicyDesk: a RAG assistant with a golden dataset
 
 Question answering over messy public PDFs, with page citations and role-based
 access. It measures retrieval before and after one change.
@@ -43,7 +43,6 @@ Python 3.12 or newer. On Windows, keep the folder path short.
     python -m venv .venv
     .venv\Scripts\activate          (Linux/macOS: source .venv/bin/activate)
     pip install -r requirements.txt
-    python scripts/download_data.py
     python src/rag/ingest.py
     copy .env.example .env          (Linux/macOS: cp .env.example .env)
 
@@ -65,9 +64,17 @@ Deployment: see [DEPLOY.md](DEPLOY.md).
 
 ## Documents
 
-US Department of Labor, IRS and NIST publications, downloaded by
-`scripts/download_data.py`. The role given to each one is made up for the demo.
-Publishers update these files, which can move page numbers and change results.
+In `data/raw/<role>/`. They are US federal government publications; the role
+given to each one is made up for the demo.
+
+| Role | File | Source |
+|---|---|---|
+| public | employeeguide.pdf, wh1282.pdf | dol.gov (family leave, wage and hour law) |
+| hr | p15.pdf, p15b.pdf, p463.pdf | irs.gov (employer tax, benefits, travel) |
+| admin | NIST.SP.800-63b.pdf, NIST.SP.800-61r2.pdf | nvlpubs.nist.gov (identity, incidents) |
+
+To use your own documents, put them in those folders and run ingestion again.
+Git ignores any PDF you add.
 
 ## Limitations
 

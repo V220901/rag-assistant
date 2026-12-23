@@ -1,7 +1,15 @@
 .venv/
 __pycache__/
 .env
-data/raw/
+# only the public demo documents are committed; your own PDFs stay private
+data/raw/**/*.pdf
+!data/raw/public/employeeguide.pdf
+!data/raw/public/wh1282.pdf
+!data/raw/hr/p15.pdf
+!data/raw/hr/p15b.pdf
+!data/raw/hr/p463.pdf
+!data/raw/admin/NIST.SP.800-63b.pdf
+!data/raw/admin/NIST.SP.800-61r2.pdf
 *.pyc
 qdrant_data/
 .pytest_cache/

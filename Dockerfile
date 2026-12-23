@@ -10,8 +10,8 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 
-# fetch the public documents and build the search index into the image
-RUN python scripts/download_data.py && python src/rag/ingest.py
+# build the search index into the image
+RUN python src/rag/ingest.py
 
 RUN useradd -m -u 1000 app && chown -R app /app
 USER app
