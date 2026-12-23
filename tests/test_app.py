@@ -180,3 +180,22 @@ def test_sources_are_hidden_when_there_is_no_answer(monkeypatch, reply, shows_so
     result = answer.answer("When are office hours?", "public")
     assert result["answer"] == reply
     assert bool(result["citations"]) == shows_sources
+
+
+def test_refusal_scoring_counts_both_kinds_of_mistake():
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "eval"))
+    import refusal_eval
+    replies = {"a": "I don't know based on the documents.", "b": "Made up [1].",
+               "c": "Right [1].", "d": "I don't know based on the documents."}
+    cases = [{"question": q, "role": "public", "should_refuse": q in "ab"} for q in "abcd"]
+    report = refusal_eval.score(cases, lambda q, role: {"answer": replies[q]})
+    assert report["refused_when_it_should"] == {"correct": 1, "total": 2}
+    assert report["answered_when_it_should"] == {"correct": 1, "total": 2}
+
+
+def test_refusal_scoring_stops_on_an_outage():
+    import refusal_eval
+    cases = [{"question": "a", "role": "public", "should_refuse": True}]
+    broken = {"answer": "The answer service is not available right now."}
+    with pytest.raises(RuntimeError):
+        refusal_eval.score(cases, lambda q, role: broken)
