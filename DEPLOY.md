@@ -1,17 +1,20 @@
-# Deploying
+# Deploying on Render (free web service)
 
-The app ships as one Docker image. Any host that builds a `Dockerfile` from a
-GitHub repository can run it. Check the host's current pricing and memory
-limits first: the app loads an embedding model, so very small free instances
-may run out of memory.
+The app ships as one Docker image, described by `Dockerfile` and `render.yaml`.
+The running app used about 335 MB of memory in a local test on Windows; the free
+service has 512 MB. Check Render's current terms before you start.
 
-1. Create an account on the host.
-2. Create a new web service from this GitHub repository (Docker runtime).
-3. Add these settings as secrets in the host's dashboard, never in the code:
-   - `APP_USERS` as `name:password:role,name:password:role` (use new, strong passwords)
-   - `JWT_SECRET`: a long random string
-   - `ANTHROPIC_API_KEY`: optional, for written answers (paid; set a spend limit)
-4. The app listens on the `PORT` variable if the host sets it, otherwise 7860.
-5. Open the link, log in with each role and check what each one can see.
+1. Push this project to a GitHub repository.
+2. Create a Render account and connect your GitHub.
+3. Choose **New > Blueprint** and select the repository.
+4. When asked, enter:
+   - `APP_USERS` as `name:password:role,name:password:role`
+     (roles: public, hr, admin). Use new, strong passwords.
+   - `ANTHROPIC_API_KEY`: optional, for written answers (paid; set a spend limit).
+5. Wait for the build to finish, open the link and log in with each role.
 
-Each user is limited to 30 questions an hour.
+Good to know about the free service:
+- It sleeps after about 15 minutes without visitors. The next visit takes about
+  a minute, so open the link shortly before showing it to someone.
+- It has very little CPU, so answers are slower than on your computer.
+- Each user is limited to 30 questions an hour.
