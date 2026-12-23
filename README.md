@@ -165,10 +165,3 @@ employer tax, benefits and travel (irs.gov), digital identity and incident
 handling (nist.gov). Role assignments are made up for the demo. To use your own
 documents, add them under `data/raw/<role>/` and run ingestion again; Git
 ignores added PDFs.
-
-## Limitations and roadmap
-
-| Limitation | Next step |
-|---|---|
-| Demo logins come from an environment variable | Use a user database with hashed passwords |
-| Search index is rebuilt in full on each ingestion | Add incremental ingestion |
