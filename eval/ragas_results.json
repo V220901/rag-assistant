@@ -1,0 +1,12 @@
+{
+  "questions_scored": 35,
+  "questions_skipped": 0,
+  "dense": {
+    "context_recall": 0.61,
+    "context_precision": 0.464
+  },
+  "hybrid": {
+    "context_recall": 0.695,
+    "context_precision": 0.537
+  }
+}

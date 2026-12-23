@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PolicyDesk</title>
+<style>
+  :root{--ink:#16232e;--muted:#5d6b77;--line:#dce3e8;--bg:#f2f5f6;--card:#fff;--accent:#0f6e6a;--soft:#e3f1ef}
+  *{box-sizing:border-box} [hidden]{display:none!important}
+  body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.5rem;background:var(--card);border-bottom:1px solid var(--line)}
+  .brand{font-weight:700;font-size:1.15rem} .brand span{color:var(--accent)}
+  main{max-width:860px;margin:0 auto;padding:2rem 1rem}
+  h1{font-size:2rem;line-height:1.2;margin:.2rem 0 .6rem}
+  p.lead{color:var(--muted);margin:0 0 1.5rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.4rem}
+  .split{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;align-items:start}
+  @media(max-width:700px){.split{grid-template-columns:1fr}}
+  input{width:100%;font:inherit;padding:.7rem .9rem;border:1px solid var(--line);border-radius:9px;margin-bottom:.7rem}
+  button{font:inherit;cursor:pointer;border-radius:9px;border:1px solid var(--accent);background:var(--accent);color:#fff;padding:.7rem 1.1rem}
+  button.ghost{background:transparent;color:var(--accent)}
+  .stats{display:flex;gap:.8rem;margin-top:1.2rem;flex-wrap:wrap}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.7rem 1rem}
+  .stat b{display:block;font-size:1.35rem;color:var(--accent)} .stat small{color:var(--muted)}
+  .ask{display:flex;gap:.6rem} .ask input{margin:0}
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0 1.5rem}
+  .chips button{background:var(--soft);color:var(--accent);border:0;border-radius:99px;font-size:.88rem;padding:.4rem .85rem}
+  .badge{display:inline-block;background:var(--soft);color:var(--accent);border-radius:99px;font-size:.75rem;padding:.1rem .6rem;font-weight:600}
+  h2{font-size:.95rem;color:var(--muted);margin:1.5rem 0 .6rem}
+  .src{margin-bottom:.7rem;padding:.9rem 1.1rem}
+  .src .top{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+  .src p{margin:.4rem 0 0;color:var(--muted);font-size:.92rem}
+  #msg{color:#b00020} #answer{white-space:pre-wrap;margin:0}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Policy<span>Desk</span></div>
+  <div id="who" hidden><span class="badge">role: <span id="role"></span></span> <button class="ghost" id="out">Log out</button></div>
+</header>
+<main>
+  <section id="login" class="split">
+    <div>
+      <h1>Ask your policy documents. Check every answer.</h1>
+      <p class="lead">Answers come with the file and page they were taken from, and you only see what your role allows.</p>
+      <div class="stats">
+        <div class="stat"><b>7</b><small>documents</small></div>
+        <div class="stat"><b>366</b><small>pages</small></div>
+        <div class="stat"><b>0.77 &rarr; 0.89</b><small>Recall@5 after hybrid search (35 questions)</small></div>
+      </div>
+    </div>
+    <form class="card" id="f">
+      <h2 style="margin-top:0">Sign in</h2>
+      <input id="u" placeholder="Username" autocomplete="username" required>
+      <input id="p" type="password" placeholder="Password" autocomplete="current-password" required>
+      <button style="width:100%">Log in</button>
+    </form>
+  </section>
+  <section id="app" hidden>
+    <form class="ask" id="a"><input id="q" placeholder="Ask about leave, wages or other policies" minlength="3" maxlength="500" required><button>Ask</button></form>
+    <div class="chips">
+      <button type="button">What is the minimum wage for tipped workers?</button>
+      <button type="button">How many weeks of family leave can I take?</button>
+      <button type="button">Can I be punished for reporting a wage violation?</button>
+    </div>
+    <div id="result" hidden>
+      <div class="card"><p id="answer"></p></div>
+      <h2 id="srchead">Sources</h2>
+      <div id="sources"></div>
+    </div>
+  </section>
+  <p id="msg"></p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let token = "";
+async function post(url, body) {
+  const r = await fetch(url, {method: "POST", headers: {"Content-Type": "application/json",
+    ...(token && {Authorization: "Bearer " + token})}, body: JSON.stringify(body)});
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(typeof data.detail === "string" ? data.detail : "Request failed");
+  return data;
+}
+function signedIn(on) {
+  $("login").hidden = on; $("app").hidden = !on; $("who").hidden = !on;
+  $("result").hidden = true; $("msg").textContent = "";
+}
+function el(tag, cls, text) {  // textContent only: document text is never run as HTML
+  const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e;
+}
+$("f").onsubmit = async e => {
+  e.preventDefault(); $("msg").textContent = "";
+  try {
+    const d = await post("/login", {username: $("u").value, password: $("p").value});
+    token = d.token; $("role").textContent = d.role; $("p").value = ""; signedIn(true);
+  } catch (err) { $("msg").textContent = err.message; }
+};
+$("out").onclick = () => { token = ""; $("q").value = ""; $("sources").replaceChildren(); signedIn(false); };
+$("a").onsubmit = async e => {
+  e.preventDefault(); $("msg").textContent = ""; $("result").hidden = false;
+  $("answer").textContent = "Searching..."; $("sources").replaceChildren(); $("srchead").hidden = true;
+  try {
+    const d = await post("/ask", {question: $("q").value});
+    $("answer").textContent = d.answer;
+    $("srchead").hidden = !d.citations.length;
+    for (const c of d.citations) {
+      const card = el("div", "card src"), top = el("div", "top");
+      top.append(el("b", "", `[${c.n}] ${c.file} \u00b7 page ${c.page}`), el("span", "badge", c.role));
+      card.append(top, el("p", "", c.snippet)); $("sources").append(card);
+    }
+  } catch (err) { $("result").hidden = true; $("msg").textContent = err.message; }
+};
+for (const b of document.querySelectorAll(".chips button"))
+  b.onclick = () => { $("q").value = b.textContent; $("a").requestSubmit(); };
+</script>
+</body>
+</html>
