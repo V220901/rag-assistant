@@ -13,3 +13,5 @@ services:
         generateValue: true
       - key: ANTHROPIC_API_KEY   # optional; may be left empty
         sync: false
+      - key: GROQ_API_KEY        # optional; free plan at console.groq.com
+        sync: false

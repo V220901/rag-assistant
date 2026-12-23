@@ -20,7 +20,8 @@ TOP_K = 5
 # "dense" = vector search only (baseline). "hybrid" = vectors + keyword (BM25).
 # This is the ONE change we measure with Recall@k.
 RETRIEVAL_MODE = "hybrid"
-LLM_MODEL = "claude-haiku-5-5"
+LLM_MODEL = "claude-haiku-5-5"     # used with ANTHROPIC_API_KEY
+GROQ_MODEL = "openai/gpt-oss-120b"  # used with GROQ_API_KEY (has a free plan)
 
 # Role-based access: which document folders each user role may read.
 ROLE_ACCESS = {
