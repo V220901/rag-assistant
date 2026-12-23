@@ -9,6 +9,18 @@ user's role is allowed to read.
 **Live demo:** https://policydesk-3hik.onrender.com (login required; the free
 server takes about a minute to wake up)
 
+### Demo accounts
+
+Throwaway logins for public documents only.
+
+| Username | Password | Can read |
+|---|---|---|
+| `demo_public` | `read-xs7kjfb6` | Labour law guides |
+| `demo_admin` | `full-zds76b8m` | All documents, including IRS and NIST guides |
+
+Ask "What is the minimum length for a password that the user picks?" as
+`demo_public` (it says it does not know), then as `demo_admin` (it answers).
+
 ## Features
 
 - **Cited answers:** every answer lists its source file, page and passage.
