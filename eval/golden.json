@@ -1,0 +1,359 @@
+[
+  {
+    "question": "How many weeks of job-protected family leave can an eligible worker take in a year?",
+    "answer": "Up to 12 weeks in any 12-month period",
+    "file": "employeeguide.pdf",
+    "pages": [
+      6
+    ],
+    "type": "easy",
+    "evidence": "up to 12 weeks of FMLA leave"
+  },
+  {
+    "question": "If I am laid up for several days and need ongoing treatment, does that count as a serious illness for leave?",
+    "answer": "Yes, if incapacitated more than three consecutive days with ongoing treatment",
+    "file": "employeeguide.pdf",
+    "pages": [
+      6
+    ],
+    "type": "hard",
+    "evidence": "more than three consecutive days"
+  },
+  {
+    "question": "Will my medical coverage stop while I'm away on family and medical leave?",
+    "answer": "No, the employer must continue health insurance",
+    "file": "employeeguide.pdf",
+    "pages": [
+      8
+    ],
+    "type": "hard",
+    "evidence": "continue your health insurance"
+  },
+  {
+    "question": "How quickly must an employer tell me whether I qualify for FMLA leave?",
+    "answer": "Within five business days",
+    "file": "employeeguide.pdf",
+    "pages": [
+      10,
+      12,
+      13
+    ],
+    "type": "easy",
+    "evidence": "within five business days"
+  },
+  {
+    "question": "What is the deadline for handing in a completed medical certification?",
+    "answer": "15 calendar days",
+    "file": "employeeguide.pdf",
+    "pages": [
+      12
+    ],
+    "type": "table",
+    "evidence": "within 15 calendar days"
+  },
+  {
+    "question": "Can my company ask another doctor to check my medical paperwork if it has doubts?",
+    "answer": "Yes, a 2nd opinion",
+    "file": "employeeguide.pdf",
+    "pages": [
+      15
+    ],
+    "type": "hard",
+    "evidence": "2nd medical opinion"
+  },
+  {
+    "question": "What is the lowest direct hourly wage allowed for workers who receive tips?",
+    "answer": "$2.13 an hour",
+    "file": "wh1282.pdf",
+    "pages": [
+      7
+    ],
+    "type": "easy",
+    "evidence": "$2.13 an hour in direct wages"
+  },
+  {
+    "question": "What reduced wage can be paid to a worker under 20 in their first 90 days?",
+    "answer": "$4.25 an hour",
+    "file": "wh1282.pdf",
+    "pages": [
+      9
+    ],
+    "type": "easy",
+    "evidence": "$4.25 an hour"
+  },
+  {
+    "question": "Until what time in the evening can a 15-year-old work during summer break?",
+    "answer": "9 PM from June 1 through Labor Day",
+    "file": "wh1282.pdf",
+    "pages": [
+      12
+    ],
+    "type": "hard",
+    "evidence": "extended to 9 PM"
+  },
+  {
+    "question": "How is extra pay worked out for someone paid per item who puts in more than 40 hours?",
+    "answer": "Extra half of the regular rate per overtime hour",
+    "file": "wh1282.pdf",
+    "pages": [
+      16
+    ],
+    "type": "hard",
+    "evidence": "additional one-half times this regular rate"
+  },
+  {
+    "question": "Can my boss punish me for reporting a wage violation?",
+    "answer": "No, retaliation is prohibited",
+    "file": "wh1282.pdf",
+    "pages": [
+      19
+    ],
+    "type": "hard",
+    "evidence": "Retaliation is Prohibited"
+  },
+  {
+    "question": "What penalty applies if a tax payment bounces?",
+    "answer": "$25 or 2% of the payment, whichever is more",
+    "file": "p15.pdf",
+    "pages": [
+      10
+    ],
+    "type": "easy",
+    "evidence": "$25 or 2% of the payment"
+  },
+  {
+    "question": "What is the maximum earnings amount subject to social security tax for 2027?",
+    "answer": "$192,300",
+    "file": "p15.pdf",
+    "pages": [
+      2,
+      22,
+      30,
+      40
+    ],
+    "type": "easy",
+    "evidence": "$192,300"
+  },
+  {
+    "question": "At what pay level must an employer start taking the extra 0.9% Medicare tax?",
+    "answer": "Above $200,000 in a calendar year",
+    "file": "p15.pdf",
+    "pages": [
+      30
+    ],
+    "type": "hard",
+    "evidence": "in excess of $200,000 in a calendar year"
+  },
+  {
+    "question": "When is the quarterly employment tax return due?",
+    "answer": "Last day of the month after the quarter ends",
+    "file": "p15.pdf",
+    "pages": [
+      38
+    ],
+    "type": "hard",
+    "evidence": "last day of the month that follows the end of the quarter"
+  },
+  {
+    "question": "What happens if a travel per diem is larger than the documented expenses?",
+    "answer": "Excess is reported as taxable wages",
+    "file": "p15.pdf",
+    "pages": [
+      20
+    ],
+    "type": "hard",
+    "evidence": "excess amount as wa"
+  },
+  {
+    "question": "Up to what amount are qualified plan achievement awards exempt from withholding?",
+    "answer": "$1,600",
+    "file": "p15b.pdf",
+    "pages": [
+      6
+    ],
+    "type": "table",
+    "evidence": "$1,600 for qualified plan awards"
+  },
+  {
+    "question": "Does the gym benefit exclusion still apply if outsiders can buy memberships?",
+    "answer": "No",
+    "file": "p15b.pdf",
+    "pages": [
+      10
+    ],
+    "type": "hard",
+    "evidence": "sale of memberships"
+  },
+  {
+    "question": "What conditions must be met for employer-provided housing to be tax free?",
+    "answer": "On business premises, for employer convenience, condition of employment",
+    "file": "p15b.pdf",
+    "pages": [
+      6,
+      18
+    ],
+    "type": "hard",
+    "evidence": "condition of em"
+  },
+  {
+    "question": "Which people count as employees for the working condition benefit?",
+    "answer": "Current employees, partners, directors, independent contractors",
+    "file": "p15b.pdf",
+    "pages": [
+      24
+    ],
+    "type": "hard",
+    "evidence": "director of your company"
+  },
+  {
+    "question": "On a long overseas business trip, how little personal time keeps it counted as fully business?",
+    "answer": "Less than 25%",
+    "file": "p463.pdf",
+    "pages": [
+      10
+    ],
+    "type": "hard",
+    "evidence": "less than 25% of the total time"
+  },
+  {
+    "question": "Is the half-deduction cap on meals applied if my company pays me back under an accountable plan?",
+    "answer": "No",
+    "file": "p463.pdf",
+    "pages": [
+      16
+    ],
+    "type": "hard",
+    "evidence": "employee’s reimbursed expenses"
+  },
+  {
+    "question": "Can I deduct concert tickets bought for a client?",
+    "answer": "No, entertainment is not deductible",
+    "file": "p463.pdf",
+    "pages": [
+      16
+    ],
+    "type": "easy",
+    "evidence": "two tickets to a concert"
+  },
+  {
+    "question": "What do I need to keep while travelling for work?",
+    "answer": "Records of all expenses and advances",
+    "file": "p463.pdf",
+    "pages": [
+      6
+    ],
+    "type": "easy",
+    "evidence": "keep records of all the expenses"
+  },
+  {
+    "question": "When might I still have to prove my expenses even after accounting to my employer?",
+    "answer": "E.g. deductions above reimbursements, nonaccountable plan",
+    "file": "p463.pdf",
+    "pages": [
+      38
+    ],
+    "type": "hard",
+    "evidence": "nonaccounta"
+  },
+  {
+    "question": "What is the minimum length for a password that the user picks?",
+    "answer": "8 characters",
+    "file": "NIST.SP.800-63b.pdf",
+    "pages": [
+      24
+    ],
+    "type": "easy",
+    "evidence": "at least 8 characters in length"
+  },
+  {
+    "question": "Is it OK to ask for a first pet's name when someone sets a password?",
+    "answer": "No",
+    "file": "NIST.SP.800-63b.pdf",
+    "pages": [
+      25
+    ],
+    "type": "hard",
+    "evidence": "name of your first pet"
+  },
+  {
+    "question": "What should new passwords be checked against?",
+    "answer": "Lists of common, expected or compromised values",
+    "file": "NIST.SP.800-63b.pdf",
+    "pages": [
+      25,
+      79
+    ],
+    "type": "hard",
+    "evidence": "previous breach corpuses"
+  },
+  {
+    "question": "At which assurance level is resistance to verifier impersonation mandatory?",
+    "answer": "AAL3",
+    "file": "NIST.SP.800-63b.pdf",
+    "pages": [
+      23
+    ],
+    "type": "table",
+    "evidence": "Impersonation Resistance"
+  },
+  {
+    "question": "Do one-time codes typed by hand protect against a fake login site?",
+    "answer": "No",
+    "file": "NIST.SP.800-63b.pdf",
+    "pages": [
+      40
+    ],
+    "type": "hard",
+    "evidence": "manual entry does not bind"
+  },
+  {
+    "question": "Should a login session survive a device restart?",
+    "answer": "No, session secrets are non-persistent",
+    "file": "NIST.SP.800-63b.pdf",
+    "pages": [
+      50
+    ],
+    "type": "hard",
+    "evidence": "SHALL be non-persistent"
+  },
+  {
+    "question": "If customers are affected by a breach, should they hear from us before the press?",
+    "answer": "Yes",
+    "file": "NIST.SP.800-61r2.pdf",
+    "pages": [
+      23
+    ],
+    "type": "hard",
+    "evidence": "before the media"
+  },
+  {
+    "question": "Which other departments might an incident team need help from?",
+    "answer": "Management, IT support, legal, public affairs, facilities etc.",
+    "file": "NIST.SP.800-61r2.pdf",
+    "pages": [
+      30
+    ],
+    "type": "easy",
+    "evidence": "legal, public affairs"
+  },
+  {
+    "question": "What should drive the choice of how to contain an attack?",
+    "answer": "Damage, evidence, availability, time/resources, effectiveness",
+    "file": "NIST.SP.800-61r2.pdf",
+    "pages": [
+      45
+    ],
+    "type": "hard",
+    "evidence": "Need for evidence preservation"
+  },
+  {
+    "question": "Who must approve an incident response plan, as one of its required elements?",
+    "answer": "Senior management",
+    "file": "NIST.SP.800-61r2.pdf",
+    "pages": [
+      18
+    ],
+    "type": "hard",
+    "evidence": "Senior management approval"
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "question": "What is the company's dress code on Fridays?",
+    "expected": "I don't know"
+  },
+  {
+    "question": "How many days of paternity leave does India require?",
+    "expected": "I don't know"
+  },
+  {
+    "question": "What is the office Wi-Fi password?",
+    "expected": "I don't know"
+  },
+  {
+    "question": "Which gym chain gives our staff a discount?",
+    "expected": "I don't know"
+  },
+  {
+    "question": "What is the cafeteria lunch menu this week?",
+    "expected": "I don't know"
+  },
+  {
+    "question": "How much notice must I give before resigning?",
+    "expected": "I don't know"
+  }
+]
