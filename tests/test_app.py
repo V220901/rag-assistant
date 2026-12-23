@@ -6,6 +6,7 @@ import sys
 import types
 from pathlib import Path
 
+import httpx
 import pymupdf
 import pytest
 
@@ -48,6 +49,7 @@ def index(tmp_path_factory):
     patch.setattr(retrieve, "_client", None)
     patch.setattr(retrieve, "_bm25_cache", {})
     patch.delenv("ANTHROPIC_API_KEY", raising=False)
+    patch.delenv("GROQ_API_KEY", raising=False)
     ingest.main()
     yield
     retrieve.get_client().close()
@@ -85,6 +87,7 @@ def client(monkeypatch):
     monkeypatch.setattr(api, "USERS", {"pat": ("test-pass-1", "public")})
     monkeypatch.setattr(api, "_usage", {})
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
     return TestClient(api.app)
 
 
@@ -133,8 +136,34 @@ def test_llm_receives_only_allowed_sources(monkeypatch):
                 content=[types.SimpleNamespace(type="text", text="Nine to five [1].")])
 
     monkeypatch.setitem(sys.modules, "anthropic", types.SimpleNamespace(Anthropic=Fake))
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
     monkeypatch.setenv("ANTHROPIC_API_KEY", "fake-test-value")
     result = answer.answer("When are office hours?", "public")
     assert result["answer"] == "Nine to five [1]."
     assert "handbook.pdf" in sent["messages"][0]["content"]
     assert "salary.pdf" not in sent["messages"][0]["content"]
+
+
+def test_groq_receives_only_allowed_sources(monkeypatch):
+    sent = {}
+
+    def fake_post(url, json, headers, timeout):
+        sent.update(json)
+        return httpx.Response(200, request=httpx.Request("POST", url),
+                              json={"choices": [{"message": {"content": "Nine to five [1]."}}]})
+
+    monkeypatch.setattr(answer.httpx, "post", fake_post)
+    monkeypatch.setenv("GROQ_API_KEY", "fake-test-value")
+    assert answer.answer("When are office hours?", "public")["answer"] == "Nine to five [1]."
+    prompt = sent["messages"][1]["content"]
+    assert "handbook.pdf" in prompt and "salary.pdf" not in prompt
+
+
+def test_groq_limit_still_returns_sources(monkeypatch):
+    def fake_post(url, **kwargs):
+        return httpx.Response(429, request=httpx.Request("POST", url))
+
+    monkeypatch.setattr(answer.httpx, "post", fake_post)
+    monkeypatch.setenv("GROQ_API_KEY", "fake-test-value")
+    result = answer.answer("When are office hours?", "public")
+    assert "limit" in result["answer"] and result["citations"]

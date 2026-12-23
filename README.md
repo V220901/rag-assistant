@@ -31,7 +31,7 @@ Ragas scores chunk-level matches, so it is stricter than page-level Recall@k.
 
     question + signed-in user's role
       -> vector search and BM25, both filtered by role
-      -> top 5 chunks -> Claude writes a cited answer (optional)
+      -> top 5 chunks -> an LLM (Groq or Claude) writes a cited answer (optional)
 
 The role comes from a signed token, not from the browser, and the filter is
 applied during search, so forbidden chunks are never retrieved.
@@ -50,7 +50,7 @@ Set `APP_USERS` in `.env`, then:
 
     uvicorn api:app --app-dir src/rag
 
-Open http://127.0.0.1:8000. Without an `ANTHROPIC_API_KEY` the app shows the
+Open http://127.0.0.1:8000. For written answers set `GROQ_API_KEY` or `ANTHROPIC_API_KEY`; without either, the app shows the
 matching passages instead of a written answer.
 
 ## Test and evaluate
@@ -83,6 +83,6 @@ Git ignores any PDF you add.
 - 35 questions is a small set: one question is about 3 points.
 - `eval/unanswerable.json` lists questions the app should decline. They have not
   been scored, because that needs an LLM key.
-- The answer step is tested with a stand-in for the Claude API, not the real one.
+- The automated tests use stand-ins for the Groq and Claude APIs.
 - The demo login keeps users in an environment setting. It is not meant for
   real sensitive data.

@@ -10,7 +10,8 @@ service has 512 MB. Check Render's current terms before you start.
 4. When asked, enter:
    - `APP_USERS` as `name:password:role,name:password:role`
      (roles: public, hr, admin). Use new, strong passwords.
-   - `ANTHROPIC_API_KEY`: optional, for written answers (paid; set a spend limit).
+   - For written answers, one of `GROQ_API_KEY` (free plan) or
+     `ANTHROPIC_API_KEY` (paid; set a spend limit). Both are optional.
 5. Wait for the build to finish, open the link and log in with each role.
 
 Good to know about the free service:
