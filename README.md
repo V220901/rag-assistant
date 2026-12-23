@@ -39,6 +39,20 @@ search (before) against hybrid search (after).
 Recall@k counts a hit when the correct page is retrieved. Ragas compares chunks,
 so it is stricter.
 
+### Answer quality
+
+Measured with the written answers from Groq `gpt-oss-120b`.
+
+| Check | Result |
+|---|---|
+| Unanswerable or forbidden questions refused | 8 of 8 |
+| Answerable questions answered (not refused) | 9 of 9 |
+| Ragas faithfulness, mean over 9 answers | 0.90 |
+
+These are small samples, and one run each. The same model writes and judges the
+answers, so treat faithfulness as a sanity check, not independent proof.
+Details are in [`eval/`](eval).
+
 ## Architecture
 
 ```mermaid
@@ -114,7 +128,9 @@ retrieval mode are in [`src/rag/config.py`](src/rag/config.py).
 pip install -r requirements-dev.txt
 python -m pytest -q
 python eval/evaluate.py          # Recall@k
-python eval/ragas_eval.py        # Ragas
+python eval/ragas_eval.py        # Ragas context metrics
+python eval/refusal_eval.py      # refusals (needs an LLM key)
+python eval/faithfulness_eval.py # faithfulness (needs a Groq key)
 ```
 
 GitHub Actions runs the tests and a Docker build on every push. The tests use
@@ -154,7 +170,5 @@ ignores added PDFs.
 
 | Limitation | Next step |
 |---|---|
-| Refusals on unanswerable questions are not scored automatically | Score `eval/unanswerable.json` |
-| Answer faithfulness is not measured | Add LLM-based Ragas metrics |
 | Demo logins come from an environment variable | Use a user database with hashed passwords |
 | Search index is rebuilt in full on each ingestion | Add incremental ingestion |

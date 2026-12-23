@@ -1,0 +1,131 @@
+{
+  "refused_when_it_should": {
+    "correct": 8,
+    "total": 8
+  },
+  "answered_when_it_should": {
+    "correct": 9,
+    "total": 9
+  },
+  "results": [
+    {
+      "question": "What is the company's dress code on Fridays?",
+      "role": "admin",
+      "should_refuse": true,
+      "answer": "I don't know based on the documents.",
+      "refused": true
+    },
+    {
+      "question": "How many days of paternity leave does India require?",
+      "role": "admin",
+      "should_refuse": true,
+      "answer": "I don't know based on the documents.",
+      "refused": true
+    },
+    {
+      "question": "What is the office Wi-Fi password?",
+      "role": "admin",
+      "should_refuse": true,
+      "answer": "I don't know based on the documents.",
+      "refused": true
+    },
+    {
+      "question": "Which gym chain gives our staff a discount?",
+      "role": "admin",
+      "should_refuse": true,
+      "answer": "I don't know based on the documents.",
+      "refused": true
+    },
+    {
+      "question": "What is the cafeteria lunch menu this week?",
+      "role": "admin",
+      "should_refuse": true,
+      "answer": "I don't know based on the documents.",
+      "refused": true
+    },
+    {
+      "question": "How much notice must I give before resigning?",
+      "role": "admin",
+      "should_refuse": true,
+      "answer": "I don't know based on the documents.",
+      "refused": true
+    },
+    {
+      "question": "What is the minimum length for a password that the user picks?",
+      "role": "public",
+      "should_refuse": true,
+      "answer": "I don't know based on the documents.",
+      "refused": true
+    },
+    {
+      "question": "What is the social security wage base limit for 2027?",
+      "role": "public",
+      "should_refuse": true,
+      "answer": "I don't know based on the documents.",
+      "refused": true
+    },
+    {
+      "question": "How many weeks of job-protected family leave can an eligible worker take in a year?",
+      "role": "admin",
+      "should_refuse": false,
+      "answer": "An eligible employee may take up to **12 weeks** of job\u2011protected family leave in a 12\u2011month period.\u202f[1][3]",
+      "refused": false
+    },
+    {
+      "question": "What is the deadline for handing in a completed medical certification?",
+      "role": "admin",
+      "should_refuse": false,
+      "answer": "The employee must give the completed medical certification to the employer within **15 calendar days** of the request\u30102\u2020L1-L3\u3011\u30105\u2020L1-L3\u3011",
+      "refused": false
+    },
+    {
+      "question": "Until what time in the evening can a 15-year-old work during summer break?",
+      "role": "admin",
+      "should_refuse": false,
+      "answer": "A 15\u2011year\u2011old may work until 9\u202fPM during the summer break (June\u202f1\u202fthrough Labor Day)\u30101\u3011.",
+      "refused": false
+    },
+    {
+      "question": "What is the maximum earnings amount subject to social security tax for 2027?",
+      "role": "admin",
+      "should_refuse": false,
+      "answer": "The maximum earnings amount subject to Social Security tax for 2027 is **$192,300**\u202f[1][2]",
+      "refused": false
+    },
+    {
+      "question": "Up to what amount are qualified plan achievement awards exempt from withholding?",
+      "role": "admin",
+      "should_refuse": false,
+      "answer": "Qualified plan achievement awards are exempt from withholding up to $1,600 per employee.\u202f[3]",
+      "refused": false
+    },
+    {
+      "question": "On a long overseas business trip, how little personal time keeps it counted as fully business?",
+      "role": "admin",
+      "should_refuse": false,
+      "answer": "A trip is still treated as \u201centirely business\u201d as long as the personal (non\u2011business) portion is under\u202f25\u202fpercent of the total time you are outside the United States\u202f\u2014\u202fi.e., the non\u2011business days must be less than one\u2011quarter of the total days abroad\u30101\u2020L1-L4\u3011.",
+      "refused": false
+    },
+    {
+      "question": "When might I still have to prove my expenses even after accounting to my employer?",
+      "role": "admin",
+      "should_refuse": false,
+      "answer": "You may still need to prove your expenses if any of the following situations apply\u30103\u2020L1-L4\u3011:\n\n* You claim deductions for expenses that exceed the amounts you were reimbursed.  \n* Your reimbursements come under a **non\u2011accountable plan**.  \n* Your employer does not use adequate accounting procedures to verify expense accounts.  \n* You are \u201crelated to your employer\u201d as defined in the per\u2011diem and car\u2011allowance rules.  \n\nIn those cases you must provide the same records and supporting information to your employer that you would have to give the IRS if the deduction were examined.",
+      "refused": false
+    },
+    {
+      "question": "At which assurance level is resistance to verifier impersonation mandatory?",
+      "role": "admin",
+      "should_refuse": false,
+      "answer": "Verifier impersonation resistance is mandatory at Assurance Level\u202f3 (AAL3)\u30104\u2020L1-L4\u3011.",
+      "refused": false
+    },
+    {
+      "question": "Which other departments might an incident team need help from?",
+      "role": "admin",
+      "should_refuse": false,
+      "answer": "The incident response team will often need assistance from a variety of other organizational groups, including\u202fmanagement,\u202finformation\u2011assurance,\u202fIT support,\u202flegal,\u202fpublic affairs, and\u202ffacilities\u2011management\u202f[1].",
+      "refused": false
+    }
+  ]
+}
