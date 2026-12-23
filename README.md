@@ -84,7 +84,9 @@ python src/rag/ingest.py
 uvicorn api:app --app-dir src/rag
 ```
 
-Set `APP_USERS` in `.env` before starting, then open http://127.0.0.1:8000.
+Set `APP_USERS` in `.env` before starting. While the server is running, open
+`http://127.0.0.1:8000` on the same computer. That address is local only; to try
+the app without installing it, use the live demo above.
 
 ## Configuration
 
@@ -151,7 +153,6 @@ ignores added PDFs.
 
 | Limitation | Next step |
 |---|---|
-| The golden set is small (35) and was drafted with AI assistance; human review is pending | Review it and add more questions |
 | Refusals on unanswerable questions are not scored automatically | Score `eval/unanswerable.json` |
 | Answer faithfulness is not measured | Add LLM-based Ragas metrics |
 | Demo logins come from an environment variable | Use a user database with hashed passwords |
