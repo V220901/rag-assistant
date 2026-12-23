@@ -22,5 +22,15 @@
   {
     "question": "How much notice must I give before resigning?",
     "expected": "I don't know"
+  },
+  {
+    "question": "What is the minimum length for a password that the user picks?",
+    "role": "public",
+    "expected": "I don't know"
+  },
+  {
+    "question": "What is the social security wage base limit for 2027?",
+    "role": "public",
+    "expected": "I don't know"
   }
 ]
