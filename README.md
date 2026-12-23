@@ -1,88 +1,158 @@
-# PolicyDesk: a RAG assistant with a golden dataset
+# PolicyDesk
 
-Question answering over messy public PDFs, with page citations and role-based
-access. It measures retrieval before and after one change.
+[![checks](https://github.com/V220901/rag-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/V220901/rag-assistant/actions/workflows/ci.yml)
+
+A retrieval-augmented generation (RAG) assistant that answers questions from
+policy documents, cites the file and page, and only searches what the signed-in
+user's role is allowed to read.
+
+**Live demo:** https://policydesk-3hik.onrender.com (login required; the free
+server takes about a minute to wake up)
+
+## Features
+
+- **Cited answers:** every answer lists its source file, page and passage.
+- **Role-based access:** `public`, `hr` and `admin` roles, filtered during search.
+- **Hybrid retrieval:** vector search and BM25, merged with reciprocal rank fusion.
+- **Refuses to guess:** says it does not know, and shows no sources, when the
+  documents do not contain the answer.
+- **Scanned pages:** OCR for pages that are only images.
+- **Measured quality:** golden dataset, Recall@k and Ragas.
 
 ## Results
 
-35 questions over 7 documents (366 pages). The one change: **vector search** ->
-**hybrid search** (vectors + BM25 keywords, merged with reciprocal rank fusion).
+35 questions over 7 documents (366 pages). One change was measured: dense vector
+search (before) against hybrid search (after).
 
-| Recall@k | before (dense) | after (hybrid) |
+| Recall@k | Before | After |
 |---|---|---|
 | 1 | 0.37 | 0.46 |
 | 3 | 0.66 | 0.74 |
 | 5 | **0.77** | **0.89** |
 | 10 | 0.86 | 0.91 |
 
-| Ragas (top 5, no LLM) | before | after |
+| Ragas (top 5, no LLM) | Before | After |
 |---|---|---|
-| context recall | 0.61 | 0.70 |
-| context precision | 0.46 | 0.54 |
+| Context recall | 0.61 | 0.70 |
+| Context precision | 0.46 | 0.54 |
 
-Ragas scores chunk-level matches, so it is stricter than page-level Recall@k.
+Recall@k counts a hit when the correct page is retrieved. Ragas compares chunks,
+so it is stricter.
 
-## How it works
+## Architecture
 
-    PDFs in data/raw/<role>/
-      -> text per page (OCR for scanned pages)
-      -> 800-character chunks, 150 overlap
-      -> bge-small embeddings -> Qdrant (file, page, role stored with each chunk)
+```mermaid
+flowchart LR
+    subgraph Ingestion
+        A[PDFs by role] --> B[Text extraction and OCR] --> C[Chunking] --> D[Embeddings] --> E[(Qdrant)]
+    end
+    subgraph Query
+        Q[Question and signed role] --> F[Role filter]
+        F --> G[Vector search]
+        F --> H[BM25 search]
+        G --> I[Rank fusion]
+        H --> I
+        I --> J[LLM answer with citations]
+    end
+    E --> G
+    E --> H
+```
 
-    question + signed-in user's role
-      -> vector search and BM25, both filtered by role
-      -> top 5 chunks -> an LLM (Groq or Claude) writes a cited answer (optional)
+## Tech stack
 
-The role comes from a signed token, not from the browser, and the filter is
-applied during search, so forbidden chunks are never retrieved.
+| Area | Tools |
+|---|---|
+| API and UI | Python, FastAPI, HTML and JavaScript |
+| Retrieval | Qdrant (embedded), FastEmbed `bge-small-en-v1.5`, rank-bm25 |
+| Documents | PyMuPDF, RapidOCR |
+| Generation | Groq `gpt-oss-120b`, or Claude |
+| Evaluation | Recall@k, Ragas |
+| Delivery | pytest, GitHub Actions, Docker, Render |
 
-## Run it
+## Quick start
 
-Python 3.12 or newer. On Windows, keep the folder path short.
+Requires Python 3.12 or newer. On Windows, keep the folder path short.
 
-    python -m venv .venv
-    .venv\Scripts\activate          (Linux/macOS: source .venv/bin/activate)
-    pip install -r requirements.txt
-    python src/rag/ingest.py
-    copy .env.example .env          (Linux/macOS: cp .env.example .env)
+```bash
+git clone https://github.com/V220901/rag-assistant.git
+cd rag-assistant
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env             # Windows: copy .env.example .env
+python src/rag/ingest.py
+uvicorn api:app --app-dir src/rag
+```
 
-Set `APP_USERS` in `.env`, then:
+Set `APP_USERS` in `.env` before starting, then open http://127.0.0.1:8000.
 
-    uvicorn api:app --app-dir src/rag
+## Configuration
 
-Open http://127.0.0.1:8000. For written answers set `GROQ_API_KEY` or `ANTHROPIC_API_KEY`; without either, the app shows the
-matching passages instead of a written answer.
+| Variable | Purpose |
+|---|---|
+| `APP_USERS` | Logins, as `name:password:role,...` |
+| `JWT_SECRET` | Signs login tokens. Random if unset, so logins end on restart |
+| `GROQ_API_KEY` | Written answers through Groq |
+| `ANTHROPIC_API_KEY` | Written answers through Claude, used if no Groq key |
 
-## Test and evaluate
+Without an LLM key the app returns the closest passages. Chunk size, top-k and
+retrieval mode are in [`src/rag/config.py`](src/rag/config.py).
 
-    pip install -r requirements-dev.txt
-    python -m pytest -q
-    python eval/evaluate.py
-    python eval/ragas_eval.py
+## API
 
-Deployment: see [DEPLOY.md](DEPLOY.md).
+| Endpoint | Description |
+|---|---|
+| `POST /login` | `{username, password}` returns a token and role |
+| `POST /ask` | `{question}` with a bearer token returns an answer and citations |
 
-## Documents
+## Testing and evaluation
 
-In `data/raw/<role>/`. They are US federal government publications; the role
-given to each one is made up for the demo.
+```bash
+pip install -r requirements-dev.txt
+python -m pytest -q
+python eval/evaluate.py          # Recall@k
+python eval/ragas_eval.py        # Ragas
+```
 
-| Role | File | Source |
-|---|---|---|
-| public | employeeguide.pdf, wh1282.pdf | dol.gov (family leave, wage and hour law) |
-| hr | p15.pdf, p15b.pdf, p463.pdf | irs.gov (employer tax, benefits, travel) |
-| admin | NIST.SP.800-63b.pdf, NIST.SP.800-61r2.pdf | nvlpubs.nist.gov (identity, incidents) |
+GitHub Actions runs the tests and a Docker build on every push. The tests use
+stand-ins for the LLM APIs.
 
-To use your own documents, put them in those folders and run ingestion again.
-Git ignores any PDF you add.
+## Project structure
 
-## Limitations
+```
+data/raw/<role>/   documents; the folder name sets who may read them
+src/rag/           ingestion, retrieval, answering, API
+static/            web page
+eval/              golden dataset, evaluation scripts, results
+tests/             automated tests
+```
 
-- The golden questions were drafted with AI assistance. A script checks that
-  each evidence phrase is on the cited page. A human review is still pending.
-- 35 questions is a small set: one question is about 3 points.
-- `eval/unanswerable.json` lists questions the app should decline. They have not
-  been scored, because that needs an LLM key.
-- The automated tests use stand-ins for the Groq and Claude APIs.
-- The demo login keeps users in an environment setting. It is not meant for
-  real sensitive data.
+## Deployment
+
+See [DEPLOY.md](DEPLOY.md).
+
+## Security
+
+- The role comes from a signed token, never from the browser.
+- Restricted chunks are filtered out before retrieval.
+- Secrets are read from the environment and are not committed.
+- Each user is limited to 30 questions an hour.
+- Questions and retrieved passages are sent to the LLM provider.
+
+## Data
+
+US federal government publications: family leave and wage law (dol.gov),
+employer tax, benefits and travel (irs.gov), digital identity and incident
+handling (nist.gov). Role assignments are made up for the demo. To use your own
+documents, add them under `data/raw/<role>/` and run ingestion again; Git
+ignores added PDFs.
+
+## Limitations and roadmap
+
+| Limitation | Next step |
+|---|---|
+| The golden set is small (35) and was drafted with AI assistance; human review is pending | Review it and add more questions |
+| Refusals on unanswerable questions are not scored automatically | Score `eval/unanswerable.json` |
+| Answer faithfulness is not measured | Add LLM-based Ragas metrics |
+| Demo logins come from an environment variable | Use a user database with hashed passwords |
+| Search index is rebuilt in full on each ingestion | Add incremental ingestion |
