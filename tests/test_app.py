@@ -199,3 +199,25 @@ def test_refusal_scoring_stops_on_an_outage():
     broken = {"answer": "The answer service is not available right now."}
     with pytest.raises(RuntimeError):
         refusal_eval.score(cases, lambda q, role: broken)
+
+
+def test_faithfulness_wiring_with_a_fake_judge():
+    """Half of the judged claims are supported, so the score must be 0.5."""
+    import asyncio
+    import json
+    import faithfulness_eval
+    from langchain_core.language_models import FakeListChatModel
+    judge = FakeListChatModel(responses=[
+        json.dumps({"statements": ["A is true.", "B is true."]}),
+        json.dumps({"statements": [
+            {"statement": "A is true.", "reason": "stated", "verdict": 1},
+            {"statement": "B is true.", "reason": "absent", "verdict": 0}]})])
+
+    def ask(question, role):
+        if question == "unknown":
+            return {"answer": "I don't know based on the documents.", "citations": []}
+        return {"answer": "A and B are true [1].", "citations": [{"snippet": "A is true."}]}
+
+    report = asyncio.run(faithfulness_eval.evaluate(["known", "unknown"], ask, judge))
+    assert report["faithfulness"] == 0.5
+    assert report["answers_scored"] == 1 and report["refused"] == ["unknown"]
